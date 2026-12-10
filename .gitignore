@@ -1,0 +1,7 @@
+venv/
+.venv/
+Julia-1/
+__pycache__/
+.DS_Store
+*.log
+frame.jpg
