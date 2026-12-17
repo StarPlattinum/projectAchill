@@ -49,6 +49,24 @@ This creates `.venv`, installs the pinned packages, downloads the model
 Every run writes `runs/<time>_<source>/frames.csv` (fps, detector time, number
 of people). No camera images are stored.
 
+## Quickstart (macOS, Apple Silicon)
+
+Requirements: a Mac with an M-series chip (Intel Macs are not supported –
+onnxruntime has no Intel macOS build for Python 3.14), Python 3.14 from
+python.org or `brew install python@3.14`, internet for the first setup.
+
+```bash
+bash setup.sh
+.venv/bin/python -m achill --source webcam
+.venv/bin/python -m achill --source tests/fixtures/s1_frame_legs.jpg --no-window
+.venv/bin/python -m achill --source s1
+```
+
+All other commands are the same as on Windows, with `.venv/bin/python` instead
+of `.\.venv\Scripts\python`. First webcam use: allow your terminal under
+System Settings → Privacy & Security → Camera. If macOS asks whether Python may
+accept incoming connections, allow it – otherwise the S1 is never found.
+
 ## Configuration
 
 All settings are in [config.toml](config.toml): connection mode, stream
@@ -70,7 +88,10 @@ resolution, webcam index, detector thresholds. `[follow]` is used from step 2 on
 | `send_sync_msg ... timeout!` while connecting | Normal for this SDK; the connection still succeeds. |
 | `python` opens the Microsoft Store | Use `py` / the `.venv` Python as shown above. |
 | setup.ps1 is blocked | Start it as shown: `powershell -ExecutionPolicy Bypass -File setup.ps1`. |
-| Wrong camera opens | Change `[webcam] index` in `config.toml`. |
+| Wrong camera opens | Change `[webcam] index` in `config.toml` (on a Mac, an iPhone via Continuity Camera can take index 0). |
+| macOS: `Cannot open webcam` | Allow the terminal app under System Settings → Privacy & Security → Camera, then restart the terminal. |
+| macOS: `No connection to the S1` | Allow Python in the macOS firewall prompt (System Settings → Network → Firewall → Options). |
+| macOS: `bad interpreter` / `\r` errors in setup.sh | The file got Windows line endings – pull again (`.gitattributes` enforces LF). |
 
 ## Layout
 
