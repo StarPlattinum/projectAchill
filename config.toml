@@ -1,0 +1,26 @@
+# Achill runtime configuration.
+# Relative paths are resolved from the repository root.
+
+[robot]
+# "sta": laptop and S1 in the same network (router / hotspot)
+# "ap":  laptop joins the S1's own Wi-Fi (RMS1-...)
+conn = "sta"
+resolution = "720p"        # "360p" | "540p" | "720p"
+
+[webcam]
+index = 0                  # try 1, 2, ... if the wrong camera opens
+
+[detector]
+model = "yolox_nano"
+score_threshold = 0.4
+nms_threshold = 0.45
+threads = 0                # 0 = onnxruntime default
+
+[follow]                   # used from step 2 on (robot movement)
+distance_m = 1.5
+gimbal_pitch_deg = 10.0    # up = positive; tune with spikes/distance_calib.py
+max_forward_speed = 0.3    # m/s
+max_yaw_speed = 60.0       # deg/s
+
+[logging]
+run_dir = "runs"           # one sub-folder per run, CSV only, no images

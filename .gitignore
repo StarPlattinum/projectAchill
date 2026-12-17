@@ -1,0 +1,17 @@
+# Python environments
+.venv/
+venv/
+robovenv/
+__pycache__/
+*.pyc
+
+# Downloaded models (setup.ps1 fetches them)
+models/
+
+# Run logs
+runs/
+
+# Third-party tools and large downloads, not part of this repo
+Julia-1/
+platform-tools-latest-windows/
+s1_sdk_hack/
