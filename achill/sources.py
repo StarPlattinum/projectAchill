@@ -55,6 +55,11 @@ class S1Source:
             raise SourceError("S1 connected, but the video stream did not start.")
         self.name = f"s1-{conn}"
 
+    @property
+    def robot(self):
+        """The SDK robot connection, shared with the actuator."""
+        return self._ep
+
     def read(self):
         try:
             return self._ep.camera.read_cv2_image(timeout=self._timeout, strategy="newest")

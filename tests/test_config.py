@@ -39,6 +39,10 @@ class ConfigTest(unittest.TestCase):
         with self.assertRaisesRegex(config.ConfigError, "score_threshold"):
             config.from_dict({"detector": {"score_threshold": 1.5}})
 
+    def test_no_time_limit_by_default(self):
+        self.assertEqual(config.load().follow.max_runtime_s, 0.0)
+        self.assertEqual(config.from_dict({}).follow.max_runtime_s, 0.0)
+
     def test_missing_file(self):
         with self.assertRaisesRegex(config.ConfigError, "not found"):
             config.load("does_not_exist.toml")
